@@ -47,10 +47,6 @@ No external audit has been completed. One is required before any BATHRON
 network carries value; see [At a glance](#at-a-glance) for the amendment of
 31 December 2026.
 
-Key holders for the bootstrap keys (3-of-4) will be published before the public testnet.
-This published commitment does not establish independent administration or
-completed qualification. See the [release-key policy](spec/N-SPEC-v0.7.md#1211-politique-release).
-
 The earlier public statements are preserved in the
 [network-status record](https://github.com/bathron-network/bathron-network.github.io/blob/7bf14d2fa29adaebb5af0e88b0aff8aacae1fcce/docs/src/status.md),
 [limitations page](https://github.com/bathron-network/bathron-network.github.io/blob/7bf14d2fa29adaebb5af0e88b0aff8aacae1fcce/docs/src/limitations.md)
