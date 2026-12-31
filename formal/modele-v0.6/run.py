@@ -4,7 +4,7 @@ import fcntl,hashlib,json,os,re,signal,subprocess,sys,tempfile,time
 from pathlib import Path
 P=Path(__file__).resolve().parent
 os.chdir(P)
-java='/opt/homebrew/opt/openjdk@21/bin/java'
+java=os.environ.get('TLC_JAVA','/opt/homebrew/opt/openjdk@21/bin/java')
 workers=int(os.getenv('TLC_WORKERS','4'))
 if not 1<=workers<=4: raise SystemExit('workers must be 1..4')
 lock=open(P/'logs/.run.lock','w');fcntl.flock(lock,fcntl.LOCK_EX)

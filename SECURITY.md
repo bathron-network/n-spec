@@ -1,11 +1,15 @@
 # Security policy
 
-N-SPEC is a specification (v0.7, Architecture Frozen Candidate, not mainnet-qualified). Reports about the specification itself —
-a counterexample, an invariant violation, an ambiguity that could make two conforming implementations diverge — are welcome.
+N-SPEC contains the N specification (v0.7, Architecture Frozen Candidate, not mainnet-qualified).
+Reports concerning N are welcome here, including specification and implementation issues,
+counterexamples, invariant violations and ambiguities that could make conforming implementations diverge.
 
 **Report privately.** Do not open a public issue for anything exploitable.
 
-- Preferred: GitHub private vulnerability reporting on this repository (*Security* tab → *Report a vulnerability*).
+- Use GitHub private vulnerability reporting on this repository if available (*Security* tab → *Report a vulnerability*).
 - Or email: `security@bathron.org`.
 
-Implementation issues in the public node belong to [bathron-core](https://github.com/bathron-network/bathron-core/blob/main/SECURITY.md).
+Use the channels above for N implementation reports as well. The public
+[bathron-core](https://github.com/bathron-network/bathron-core/blob/main/SECURITY.md)
+repository contains unsupported historical DMM code and does not accept reports
+concerning the former DMM consensus.

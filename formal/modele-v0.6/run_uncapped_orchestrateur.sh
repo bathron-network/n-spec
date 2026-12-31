@@ -2,7 +2,7 @@
 # Complément orchestrateur : relance d'un seul vecteur sans plafond de temps, 8 workers, 6 Go.
 # Usage : ./run_uncapped_orchestrateur.sh MC_fast_on_10   (log : logs/orchestrateur/NAME.log)
 set -eu; cd "$(dirname "$0")"; NAME=$1
-JAVA=/opt/homebrew/opt/openjdk@21/bin/java; OUT=logs/orchestrateur; CL=$OUT/classes-$NAME; ST=$OUT/states-$NAME
+JAVA=${TLC_JAVA:-/opt/homebrew/opt/openjdk@21/bin/java}; OUT=logs/orchestrateur; CL=$OUT/classes-$NAME; ST=$OUT/states-$NAME
 rm -rf "$CL" "$ST"; mkdir -p "$CL" "$ST"
 "${JAVA%/java}/javac" -cp tla2tools.jar -d "$CL" tools/LocalTLC.java
 { echo "orchestrateur: $(date '+%F %T') workers=8 heap=6g no-cap seed=1 fp=0";

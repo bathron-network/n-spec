@@ -18,7 +18,7 @@ for d in rows:lines.append(f"| `{d['name']}` | {d['status']} | {d['distinct']} |
 lines+=['','Les PASS des replays sont limités au chemin fixé. Les explorations interrompues restent INCOMPLET, indépendamment des invariants non violés jusque-là. Pour INCOMPLET, les compteurs proviennent du dernier relevé TLC disponible. La première tentative interrompue est conservée en plus de ce tableau.']
 table='\n'.join(lines)
 (out/'RESULTATS.md').write_text(table+'\n')
-r=p.parent.parent/'cp-reg/LEMME-L1-codex.md'
+r=p.parent.parent/'analysis/cp-reg/LEMME-L1-codex.md'
 s=r.read_text();s=s.replace('<!-- RESULTS_L1 -->',table);r.write_text(s)
 original=json.loads((out/'originals-before.json').read_text())
 bad=[n for n,h in original.items() if hashlib.sha256((p/n).read_bytes()).hexdigest()!=h]

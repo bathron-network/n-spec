@@ -1,5 +1,14 @@
 # Synthèse — banc réseau, τ, domaine H_N et K (01/10, orchestrateur)
 
+> Editorial note — 31 December 2026. This synthesis precedes the final v0.7
+> parameter decision. Its recommendations and pending decisions are historical.
+> The retained values are τ = 10 s, K_reg = 2,750 and b = 1,630; the approximate
+> 2,740/1,630 pair below is not the retained pair. See the
+> [v0.7 changelog](../spec/CHANGELOG-v0.7.md) and
+> [recorded parameter check](../analysis/cp-reg/derivation/results/check-v07-point.jsonl).
+> The [r1 report](../bench/RESULTATS-r1.md) is published, but its raw archive is
+> not included. The published raw archive is [r2](../bench/data/r2.tar.gz).
+
 Autorité : DIRECTION.md, mandat orchestrateur du 01/10. Ordre suivi : **mesures → τ → (β_max, d_min) → K(ε) → K_reg → registry_min_blocks**.
 Rien n'est figé ici ; les décisions demandées figurent au §6.
 

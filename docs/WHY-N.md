@@ -10,7 +10,9 @@ Status (1 October 2026): frozen **at the architectural level**. Architecture cha
 
 ## 1. What was abandoned, and why
 
-Each candidate below went through kill-tests by at least two independent analyses; several also had blind reviews.
+Each candidate below underwent kill-tests through separate AI-model analyses;
+several also had blind model reviews. The model families were OpenAI Codex and
+Anthropic Claude. These reviews do not constitute an external audit.
 
 ### C: a sequencer plus a ticket-holder quorum (Tendermint-like)
 
@@ -142,7 +144,20 @@ There is no native finality in N. It publishes a table instead. K(ε) is the dep
 
 ## 9. Qualification reserves (QR-1 … QR-10)
 
-Open reserves, each with a phase and acceptance criterion. Order: implementation → simulation → fuzzing → extended bench → external audit → testnet; a public testnet presupposes QR-1 to QR-9 accepted.
+Open reserves, each with a phase and acceptance criterion.
+The sequence implementation → simulation → fuzzing → extended bench is retained.
+
+> **Published requirement amended — 31 December 2026, by decision of the project owner.**
+> An external audit is required before any BATHRON network carries value; it is
+> no longer a condition for opening the public testnet. See the
+> [qualification requirements](../qualification/EXIGENCES-QUALIFICATION-v0.7.md).
+> The frozen specification text and freeze tag remain unchanged.
+
+Public testnet still presupposes acceptance of QR-1 to QR-9, including QR-6 and QR-7.
+
+The statuses below are the published 1 October 2026 snapshot.
+See [STATUS.md](../STATUS.md) for the dated evidence index. Unpublished work does
+not close a published qualification requirement.
 
 | ID | Requirement | Status (1 Oct) |
 |---|---|---|

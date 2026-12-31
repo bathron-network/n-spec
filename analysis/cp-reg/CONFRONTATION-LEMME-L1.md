@@ -1,7 +1,13 @@
 # Confrontation — Lemme de première divergence (Codex × Opus)
 
+> Editorial note — 31 December 2026. This analysis predates the final v0.7
+> architectural freeze. Its parameters, pending decisions and qualification
+> conclusions retain their historical scope. For the subsequent decision and
+> remaining obligations, see the [freeze criteria](../../qualification/CRITERES-GEL-v0.7.md)
+> and [qualification requirements](../../qualification/EXIGENCES-QUALIFICATION-v0.7.md).
+
 30 septembre 2026, orchestrateur. Sources : [LEMME-L1-codex.md](LEMME-L1-codex.md) (GPT-6 astra, TLA+), [LEMME-L1-opus.md](LEMME-L1-opus.md)
-(agent Opus 5.5 indépendant, qui n'a lu ni le rapport Codex ni la note orchestrateur), [NOTE-ORCH-L1.md](NOTE-ORCH-L1.md) (points posés **avant**
+(agent Opus 5.5 indépendant, qui n'a lu ni le rapport Codex ni la note orchestrateur), `NOTE-ORCH-L1.md` (not published) (points posés **avant**
 les rapports). Aucun changement de N-SPEC.
 
 ## 1. Accord des deux analyses (et de la note orchestrateur)

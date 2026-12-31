@@ -1,6 +1,12 @@
 # Première divergence du registre — Codex
 
-30 septembre 2026. Exécution du [mandat](../MANDAT-LEMME-PREMIERE-DIVERGENCE.md), sous l’autorité de DIRECTION.md. Sources : [N-SPEC v0.6](../N-SPEC-v0.6.md), analyses [Codex](CP-REG-codex.md) et [Opus](CP-REG-opus.md), modèles livrés. Aucune modification normative, aucune opération git.
+> Editorial note — 31 December 2026. This analysis predates the final v0.7
+> architectural freeze. Its parameters, pending decisions and qualification
+> conclusions retain their historical scope. For the subsequent decision and
+> remaining obligations, see the [freeze criteria](../../qualification/CRITERES-GEL-v0.7.md)
+> and [qualification requirements](../../qualification/EXIGENCES-QUALIFICATION-v0.7.md).
+
+30 septembre 2026. Exécution du `MANDAT-LEMME-PREMIERE-DIVERGENCE.md` (not published), sous l’autorité de DIRECTION.md. Sources : `N-SPEC v0.6` (not published), analyses [Codex](CP-REG-codex.md) et [Opus](CP-REG-opus.md), modèles livrés. Aucune modification normative, aucune opération git.
 
 ## 1. Verdict
 
@@ -60,17 +66,17 @@ La borne ε_CP-fixe(K) doit donc porter sur un événement précisément défini
 
 Les replays existants `MC_replay_audit_cp_L1` et `MC_replay_audit_min_k1_L1` atteignent deux signatures honnêtes avec D différent. `MC_replay_closure_checked_fixed_L1` atteint le pivot sur un même brut. Ils ne réfutent pas la disjonction structurelle ; ils réfutent toute tentative de remplacer les engagements par les seules réorganisations adoptées.
 
-Le replay supplémentaire [MC_private_return_L1](../tla/modele-v0.6/MC_private_return_L1.tla) atteint `NoWitnessMissingBridge` après 15 états distincts (0,71 s). Il expose explicitement la lacune : à créneau 0, l’adversaire produit deux variantes ; l’honnête 1 prolonge seulement A aux créneaux 1 et 2 ; B reste privée à un bloc. Au début de l’époque 2, A a trois blocs, B un. Les deux bruts avant `cut(2)=1` diffèrent. Le seuil réduit b=1 est atteint des deux côtés : aucun pivot. Après retour et livraison sélective à l’honnête 2, les deux producteurs signent au créneau 4 sous leurs registres respectifs.
+Le replay supplémentaire [MC_private_return_L1](../../formal/modele-v0.6/MC_private_return_L1.tla) atteint `NoWitnessMissingBridge` après 15 états distincts (0,71 s). Il expose explicitement la lacune : à créneau 0, l’adversaire produit deux variantes ; l’honnête 1 prolonge seulement A aux créneaux 1 et 2 ; B reste privée à un bloc. Au début de l’époque 2, A a trois blocs, B un. Les deux bruts avant `cut(2)=1` diffèrent. Le seuil réduit b=1 est atteint des deux côtés : aucun pivot. Après retour et livraison sélective à l’honnête 2, les deux producteurs signent au créneau 4 sous leurs registres respectifs.
 
 La trace finale donne `R_A=⟨3,1,1⟩`, `R_B=⟨2,2,1⟩` et des comptes A respectifs de 3 et 1. Les producteurs du créneau 4 sont respectivement 1 et 2. Tous les engagements antérieurs à cette époque restent sur A. B n’avait pas rejoint son score à la frontière ; ses tirages à partir du créneau 4 sont déjà différents. Ce témoin vise l’implication « désaccord futur ⇒ violation de CP déjà observée sous calendrier commun ». Il reste dans la voie **(i) au sens faible de branche conservée** ; le présenter comme un « autre » de la disjonction brute serait trompeur. Il n’est pas une attaque probabilistiquement qualifiée sous un domaine synchrone imposé après retour : les livraisons sélectives et l’absence doivent être confrontées à ce domaine.
 
 ## 5. Vérification TLA+ et limites
 
-Les nouveaux modules [RegistryModelFast2_L1](../tla/modele-v0.6/RegistryModelFast2_L1.tla), [RegistryAudit_L1](../tla/modele-v0.6/RegistryAudit_L1.tla) et [RegistryCommitmentsChecked_L1](../tla/modele-v0.6/RegistryCommitmentsChecked_L1.tla) étendent les modèles livrés sans modifier leurs transitions. Les wrappers portent le suffixe `_L1`. Le journal d’audit ajouté conserve les chaînes et les engagements par signature, adoption ou installation.
+Les nouveaux modules [RegistryModelFast2_L1](../../formal/modele-v0.6/RegistryModelFast2_L1.tla), [RegistryAudit_L1](../../formal/modele-v0.6/RegistryAudit_L1.tla) et [RegistryCommitmentsChecked_L1](../../formal/modele-v0.6/RegistryCommitmentsChecked_L1.tla) étendent les modèles livrés sans modifier leurs transitions. Les wrappers portent le suffixe `_L1`. Le journal d’audit ajouté conserve les chaînes et les engagements par signature, adoption ou installation.
 
 `FirstBlockCommon` compare les registres de candidates au premier créneau divergent ; `CommonInterval` compare les fonctions avant e ; `Class` distingue `i_raw`, `ii_pivot`, `other`. **`i_raw` n’est pas un certificat de violation de CP-fixe. Les configurations ciblent les nouveaux invariants et ne reconduisent pas l’ancien `RegistryImmutable` : un PASS avec A désactivée ne réhabilite donc pas cette variante.** `NoOtherStructural` teste seulement la partition déterministe. Dans CommitmentsChecked, les histoires sont préconstruites : aucune preuve de leur production n’est ajoutée. Fast2 utilise une loterie jouet, une fermeture simplifiée et des livraisons sans borne Δ ; il ne qualifie ni Bitcoin ni un risque numérique.
 
-Les fichiers détaillés et les traces sont dans [lemme-L1](../tla/modele-v0.6/lemme-L1/). Le lanceur livré `run.sh`/`run.py` est utilisé sans modification : un TLC, quatre workers, 3 Gio, interruption à environ 569 secondes. Le premier log partiel de `MC_fast_off_00_L1`, interrompu avec la session, est archivé séparément **INCOMPLET**. Un replay terminé vérifie son chemin ; il n’explore pas toutes les exécutions du protocole. Un piège `NoWitness…` violé est un témoin attendu, jamais un PASS. La première tentative du replay supplémentaire a échoué à l’analyse sémantique (portée d’une variable du moniteur) ; elle est archivée INCOMPLET, puis corrigée et relancée.
+Les fichiers détaillés et les traces sont dans [lemme-L1](../../formal/modele-v0.6/lemme-L1/). Le lanceur livré `run.sh`/`run.py` est utilisé sans modification : un TLC, quatre workers, 3 Gio, interruption à environ 569 secondes. Le premier log partiel de `MC_fast_off_00_L1`, interrompu avec la session, est archivé séparément **INCOMPLET**. Un replay terminé vérifie son chemin ; il n’explore pas toutes les exécutions du protocole. Un piège `NoWitness…` violé est un témoin attendu, jamais un PASS. La première tentative du replay supplémentaire a échoué à l’analyse sémantique (portée d’une variable du moniteur) ; elle est archivée INCOMPLET, puis corrigée et relancée.
 
 | Sonde | Statut | États distincts | Durée (s) |
 |---|---|---:|---:|

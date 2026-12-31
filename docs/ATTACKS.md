@@ -9,9 +9,13 @@ This document lists the attacks, counterexamples and failed claims that shaped N
 **Method**
 - **TLA+**: bounded model checking with TLC. Every result is bounded and is not a deductive proof.
 - **Monte-Carlo**: strategic simulation.
-- **Analysis**: an analytic argument or exact dynamic programming (DP), usually produced by two independent analyses and then confronted.
+- **Analysis**: an analytic argument or exact dynamic programming (DP), usually produced in separate AI-model analyses and then compared.
 - **Bench**: network measurement on real links, or emulation (netem) on real links.
-- **Blind review**: reviewers who were given only the specification text, with no project context.
+- **Blind review**: AI models given only the specification text, with no project context.
+
+The work uses two model families, OpenAI Codex and Anthropic Claude.
+This is not independent human review or an external audit. See
+[How this project is built](https://github.com/bathron-network/bathron-network.github.io/blob/main/docs/src/how-this-project-is-built.md).
 
 **Status**
 - **REAL FAIL**: the counterexample is reachable under the rules as written, with no mutation. Marked "(analytic)" when it was established by argument rather than by a model checker.
@@ -20,7 +24,11 @@ This document lists the attacks, counterexamples and failed claims that shaped N
 - **BOUNDED PASS**: no violation was found within the stated bounds.
 - **INCOMPLETE**: the exploration was interrupted. An INCOMPLETE result is never counted as a PASS.
 
-Rows from N v0.5 onward can be checked against this repository (`spec/`, `formal/`, `analysis/`, `bench/`, `qualification/`). Rows about earlier engine candidates (§1) and early N versions summarise research studies and blind reviews that are not published here.
+For N v0.5 onward, check each row against its published models, logs or analysis.
+Blind-review reports are not included, even where a later-version row summarises
+their findings. Rows about earlier engine candidates (§1) and early N versions
+also summarise studies that are not published here. A summary is not a substitute
+for the underlying evidence.
 
 ---
 
@@ -29,7 +37,7 @@ Rows from N v0.5 onward can be checked against this repository (`spec/`, `formal
 | Candidate | Attack / counterexample | Method | Status | Fix or decision | Non-regression test |
 |---|---|---|---|---|---|
 | C (sequencer + ticket quorum) | Safety under equivocation, withholding, broken thresholds or locks | TLA+ (adapted from a published Tendermint model): N=4/F=1/q=3 exhaustive, 28.7 M states; N=7 and N=6 partial | BOUNDED PASS for safety; every deliberately broken variant caught. Liveness: latency issue when q = N−F−U exactly | C is not discarded for safety reasons | Broken variants: threshold too low, no lock, locks erased |
-| C | "The burn guarantees β" | Analysis (two independent kill-tests) | REAL FAIL (analytic): a burn bounds neither concentration, key rental, corruption, coercion nor attrition; two honest departures are enough to cross the forging threshold if F tracks N | β becomes a published assumption, never a promise. Later: C archived, pure N chosen | — |
+| C | "The burn guarantees β" | Analysis (two separate AI-model kill-tests) | REAL FAIL (analytic): a burn bounds neither concentration, key rental, corruption, coercion nor attrition; two honest departures are enough to cross the forging threshold if F tracks N | β becomes a published assumption, never a promise. Later: C archived, pure N chosen | — |
 | Quorumless finality (producer + deterministic Core + halt on ambiguity) | Silence is not a detectable ambiguity; Bitcoin does not contain the roots | Analysis (two kill-tests) | REAL FAIL (analytic) | Firm finality needs a quorum, Bitcoin writes or synchrony | — |
 | D (finality by convergence) | An equivocating owner plus a partition yields two incompatible "finalities" | Analysis (two kill-tests) | REAL FAIL (analytic): "D without a quorum killed" | D dropped. Retained at no cost: typing of owned vs shared transactions | — |
 | D3 (single lineage, Bitcoin read-only) | For any local rule, P[double lineage] ≥ 2·(liveness of an honest payment) − 1 | Analysis | REAL FAIL (analytic) for free payments | Only the one-hop swap object and clock automata survive | — |
@@ -65,7 +73,7 @@ Rows from N v0.5 onward can be checked against this repository (`spec/`, `formal
 | v0.6 | Incompatible anchors after separate deliveries (A4) | TLA+ (`MC_anchor_agreement_checked`) | REAL FAIL (bounded, no network domain) | Open: the missing assumption is a network bound on construction and delivery | **QR-9** |
 | v0.6 | Data convergence does not erase earlier diverging signature reservations | TLA+ (`MC_tie_reservations`) | REAL FAIL (bounded) | Published; no mechanism change | Same configuration |
 | v0.6 | Rule A is steerable near d ≈ 0.2 (g·W < b ≤ (g+β)·W) | Analysis (DP) + executable trace (2 disconnections) + Monte-Carlo (0.32 % at β=0.20, d=0.20, K=512; 16 M repetitions) | REAL FAIL in that zone | Zone excluded by the published domain (d ≥ 0.70) | K(ε) table, `d-min` table |
-| v0.6 | Old §15 depth k = 77 (no-lead model) underestimates risk by 8 to 10 orders of magnitude under public calendar + withholding + equivocation | Analysis (two independent methods) + blind review of v0.5 | REAL FAIL (analytic) of the earlier claim | k = 77 kept as a laboratory value with no risk bound; DP table K(ε) published; equivocation counted as one unit of progress per branch | Equivocation rule checked in three codes |
+| v0.6 | Old §15 depth k = 77 (no-lead model) underestimates risk by 8 to 10 orders of magnitude under public calendar + withholding + equivocation | Analysis (two separately produced AI-model analyses) + blind review of v0.5 | REAL FAIL (analytic) of the earlier claim | k = 77 kept as a laboratory value with no risk bound; DP table K(ε) published; equivocation counted as one unit of progress per branch | Equivocation rule checked in three codes |
 | v0.6 | **CP_reg and the changing calendar** (first-divergence lemma L1). L1 and L2 hold, but "the whole race is played under a common calendar" is false: a private branch that forks before the cut, is behind at epoch start, then switches registry and calendar and catches up | Analysis E1 (pre-snapshot content composed after seeing the seed, rotating keys ⇒ many selectable calendars) + TLA+ witness `MC_private_return_L1` (15 states; two signatures at slot 4 under different registries) | WITNESS / REAL FAIL (analytic) of the bound; ε_U UNKNOWN | Synchronised nodes are covered by maxreorg (halt). New or returning nodes declared **out of the CP_reg domain** (D1, weak subjectivity, return via a recent A′/RELEASE origin) | `MC_private_return_L1`; 12 TLA+ probes, `NoOtherStructural` never violated |
 | v0.6 → v0.7 | **Deep pivot**: a private branch closes its window early, below the threshold, by **antedating a maturity carrier inside the MTP margin** [MatMin, BtcMat), inherits the registry, then takes the lead. A synchronised node adopts it after 2–3 disconnections, below maxreorg | TLA+ (dedicated mirror): 2 directed replays, 1 semi-directed exploration, 1 restricted exploration; contrast run gives STOP | **WITNESS ×4**; strict full exploration **INCOMPLETE** (5.2 M states) | No new mechanism. Covered in probability by the term `T_profond` when (K_reg, b) are derived together. An earlier optimistic estimate of the pivot depth was corrected (fluctuation tail, lead and union over fork positions) | `MC_replay_{sync,aftersig,stop,shallow}_PivotDeep`; **QR-4** |
 | v0.7 | Residual band of ≈370 slots (≈1 h) at the MTP floor where arithmetic does not force STOP for an antedated *installation* | Analysis (coherence check) | Explained; bounded in probability by `T_profond` ≈ 1.95·10⁻¹³ per epoch | Probabilistic coverage accepted as the derived dimensioning | **QR-6** (composition proof) |

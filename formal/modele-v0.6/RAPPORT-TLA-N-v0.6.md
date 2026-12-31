@@ -1,5 +1,14 @@
 # Rapport TLA+ — N-SPEC v0.6
 
+> Editorial note — 31 December 2026. This is the historical v0.6 campaign report.
+> Its “freeze blocked” conclusion records that campaign's qualification scope.
+> Section 8 documents the later completion of the fourth rule-A vector; it does
+> not turn the original capped INCOMPLETE result into PASS.
+> The subsequent v0.7 architectural decision is recorded in the
+> [freeze criteria](../../qualification/CRITERES-GEL-v0.7.md).
+> Qualification remains separate, including QR-4, QR-6 and QR-9 in the
+> [qualification requirements](../../qualification/EXIGENCES-QUALIFICATION-v0.7.md).
+
 30 septembre 2026. Exécution de `MANDAT-TLA-v0.6.md`, §8 prioritaire. Sources normatives et modèles v0.5 conservés ; aucune commande Git.
 
 ## Résultat et décision de qualification
@@ -137,7 +146,7 @@ Le lanceur final fixe aussi le polynôme de fingerprint à `-fp 0` pour les repr
 ## 7. Reproduction et dossier de preuve
 
 ```sh
-cd etudes/n-spec/tla/modele-v0.6
+cd formal/modele-v0.6
 TLC_RUN_LABEL=verification ./run.sh MC_fast_off_00 MC_fast_on_00
 TLC_RUN_LABEL=h1 ./run.sh MC_h1_forward_checked
 TLC_RUN_LABEL=frein ./run.sh MC_brake_slow_checked MC_witness_brake_Release_checked

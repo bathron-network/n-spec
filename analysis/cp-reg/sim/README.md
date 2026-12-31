@@ -6,20 +6,22 @@ Lire d'abord [CP-REG-codex.md](../CP-REG-codex.md). **Les résultats chiffrés n
 
 Python 3.9 ou ultérieur, NumPy (campagne : 2.0.2). Pillow est nécessaire seulement pour les images PNG. Aucun téléchargement, réseau, accès git ou paquet non livré n'est effectué par les scripts.
 
-Depuis la racine du dépôt :
+From the root of a separate replay copy. `check.py` writes `validation.json`;
+the simulations below are full campaigns, not lightweight checks. Use new
+output directories:
 
 ```sh
-python3 etudes/n-spec/cp-reg/sim/check.py
-python3 etudes/n-spec/cp-reg/sim/run.py --out <TMPDIR>
-python3 etudes/n-spec/cp-reg/sim/closure_calibration.py --out <TMPDIR>
+python3 -B analysis/cp-reg/sim/check.py
+python3 -B analysis/cp-reg/sim/run.py --out .replay/sim-01
+python3 -B analysis/cp-reg/sim/closure_calibration.py --out .replay/closure-01
 ```
 
 `run.py` refuse d'écraser une campagne terminée. Les graines et résultats numériques sont indépendants de l'ordre d'exécution des workers. Les temps et empreintes des sources reflètent naturellement l'environnement. `render.py` lit les résultats livrés sous `sim/results/` ; il régénère les SVG, PNG et deux tables Markdown.
 
-Commande de la campagne finale livrée :
+Historical campaign command, with paths translated to the public tree; not an independent replay command:
 
 ```sh
-python3 etudes/n-spec/cp-reg/sim/run.py --out etudes/n-spec/cp-reg/sim/results --prior-cpu-reservation 600
+python3 analysis/cp-reg/sim/run.py --out analysis/cp-reg/sim/results --prior-cpu-reservation 600
 ```
 
 La réserve de 600 s couvre la campagne exploratoire antérieure et les pilotes. Elle n'est pas du temps artificiellement ajouté aux temps mesurés. Une reproduction isolée n'a pas besoin de cette option. Le budget de réservation maximal, les consommations parent/enfants et les commandes sont dans les JSON de campagne.
@@ -42,7 +44,7 @@ La réserve de 600 s couvre la campagne exploratoire antérieure et les pilotes.
 | `results/closure-witness*.json` | Trace projetée du seuil A, score/tie vérifiés ; ni octets de blocs natifs signés ni campagne exhaustive de validateur. |
 | `results/campaign.json`, `results/closure-campaign.json` | Métadonnées et temps CPU réellement consommés. |
 | `validation.json` | Résultat de l'oracle et des contrôles numériques. |
-| `development/`, `pilot/`, `pilot-worst/` | Provenance des calculs exploratoires, conservée pour le budget CPU ; pas des résultats de qualification. |
+| `pilot/`, `pilot-worst/` | Retained exploratory provenance; not qualification results. The historical `development/` directory is not included. |
 
 ## Trois objets différents
 
@@ -70,3 +72,6 @@ Le CPU total se mesure en somme des temps utilisateur+système du parent et de t
 Les premiers résultats `development/distinct-identities` supposaient des honnêtes différents dans chaque groupe. La campagne finale les remplace par 64 identités avec auto-prolongation. Les témoins de fermeture de développement et les anciennes tables ne font pas autorité ; utiliser uniquement les fichiers sous `results/`. La première sonde de fermeture, dont les métadonnées CPU seules sont conservées, a ensuite été remplacée par le calibrage causal au calendrier déjà publié.
 
 Les empreintes de la campagne principale décrivent les fichiers présents lors de cette exécution. Les fichiers auxiliaires ajoutés ou documentés ensuite figurent dans le manifeste final de livraison. Les graines, les données brutes et les CSV de la campagne ne sont pas retouchés pour améliorer un résultat.
+
+The historical delivery manifest does not replace a manifest of the final
+edited public tree; that manifest must be regenerated separately.

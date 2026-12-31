@@ -2,17 +2,27 @@
 
 Commencer par [RAPPORT-TLA-N-v0.6.md](RAPPORT-TLA-N-v0.6.md), puis [RESULTATS-DETAILLES.md](RESULTATS-DETAILLES.md). Le rapport fait autorité pour la portée des résultats ; un fichier de modèle isolé n'est pas une qualification du protocole.
 
+The report's opening “3 PASS, 1 INCOMPLETE” describes the capped campaign.
+Section 8 records the separate completion of the fourth vector. Its resulting
+4/4 bounded PASS does not qualify CP_reg or A4.
+
 - `RegistryModelFast2.tla` : modèle final du miroir, dérivé du générateur historique ; `RegistryAudit.tla` : journal persistant séparé.
 - `*Checked.tla` : sous-machines finales corrigées ; les premiers modules sans suffixe restent des artefacts de développement.
 - `MC_*.tla` et `.cfg` : bornes, restrictions et moniteurs de chaque campagne.
 - `logs/`, `traces/`, `RESULTATS.json` : preuves et résultats ; les interruptions restent INCOMPLET.
 - `PORTEE-ET-MAPPING.md`, `COUVERTURE-SONDES.md` : hypothèses, réductions, mapping normatif et inventaire NT.
 - `historical/` : copies v0.5 et correctif D ; ne pas confondre le suffixe historique `_v06` avec cette campagne.
-- `SHA256.json`, `INTEGRITE-ORIGINAUX.json` : empreintes de livraison et comparaison des copies avec leurs originaux.
+- `SHA256.json`, `INTEGRITE-ORIGINAUX.json`: historical delivery and source-comparison records. A separate manifest must be generated for the final edited public tree; these records are not a fresh integrity certificate.
 
 ## Reproduire
 
-Depuis ce dossier, avec Python 3 et Java 21 au chemin indiqué par le mandat :
+From this directory, use Python 3.9 or later, zsh and JDK 21. Set `TLC_JAVA`
+to the absolute path of the JDK's `java`; the launcher expects `javac` beside it.
+Place TLC 2.19, revision `5a47802`, at `tla2tools.jar`.
+See [STATUS.md](../../STATUS.md#how-to-verify) for the recorded JAR digest.
+Set `TMPDIR` to an existing writable directory in your separate replay copy,
+and choose a new `TLC_RUN_LABEL` for each run. The uncapped historical script
+does not preserve an existing output log.
 
 ```sh
 TLC_RUN_LABEL=reproduction ./run.sh MC_fast_off_00 MC_fast_on_00

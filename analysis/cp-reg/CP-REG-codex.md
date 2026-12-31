@@ -1,6 +1,12 @@
 # CP_reg — analyse indépendante n°1 (Codex)
 
-30 septembre 2026. Exécution des livrables 1 à 4 de [MANDAT-CP-REG.md](../MANDAT-CP-REG.md). **Étude livrée ; CP_reg de N v0.6 non qualifiée ; gel non débloqué.** Aucun changement de mécanique ou de spécification. Les fichiers de la seconde analyse n'ont été ni consultés ni modifiés. Aucune opération git.
+> Editorial note — 31 December 2026. This analysis predates the final v0.7
+> architectural freeze. Its parameters, pending decisions and qualification
+> conclusions retain their historical scope. For the subsequent decision and
+> remaining obligations, see the [freeze criteria](../../qualification/CRITERES-GEL-v0.7.md)
+> and [qualification requirements](../../qualification/EXIGENCES-QUALIFICATION-v0.7.md).
+
+30 septembre 2026. Exécution des livrables 1 à 4 de `MANDAT-CP-REG.md` (not published). **Étude livrée ; CP_reg de N v0.6 non qualifiée ; gel non débloqué.** Aucun changement de mécanique ou de spécification. Les fichiers de la seconde analyse n'ont été ni consultés ni modifiés. Aucune opération git.
 
 ## 1. Résultat et portée exacte
 
@@ -31,7 +37,7 @@ Livrables détaillés : [code et reproduction](sim/README.md), [table complète 
 
 ## 2. Entrées, unités et séparation des paramètres
 
-Sources locales : [N-SPEC v0.6](../N-SPEC-v0.6.md), notamment §§2.5, 3, 5.2, 5.7–5.9, 7, 8.4, 9, 14–15, 17 et 23 ; [rapport TLA+ v0.6](../tla/modele-v0.6/RAPPORT-TLA-N-v0.6.md), y compris son complément final ; [correctif C6](../tla/modele-v0.5/correctif-registre/CORRECTIF-REGISTRE.md) ; avis [Sonnet v0.5](../../aveugle/n-spec-v0.5/avis-sonnet.md) et [Opus v0.5](../../aveugle/n-spec-v0.5/avis-opus.md) ; [DIRECTION.md](../../../DIRECTION.md), décisions du 30 septembre. Le PASS borné du miroir D+A n'est utilisé comme aucune probabilité. Les témoins B₀ retenu et ancres incompatibles restent pertinents.
+Sources locales : `N-SPEC v0.6` (not published), notamment §§2.5, 3, 5.2, 5.7–5.9, 7, 8.4, 9, 14–15, 17 et 23 ; [rapport TLA+ v0.6](../../formal/modele-v0.6/RAPPORT-TLA-N-v0.6.md), y compris son complément final ; [correctif C6](../../formal/modele-v0.5/correctif-registre/CORRECTIF-REGISTRE.md) ; avis Sonnet v0.5 (review not published) et Opus v0.5 (review not published) ; `DIRECTION.md` (not published), décisions du 30 septembre. Le PASS borné du miroir D+A n'est utilisé comme aucune probabilité. Les témoins B₀ retenu et ancres incompatibles restent pertinents.
 
 | Classe | Variable | Définition et statut |
 |---|---|---|

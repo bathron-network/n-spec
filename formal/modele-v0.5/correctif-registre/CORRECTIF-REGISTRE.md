@@ -1,5 +1,11 @@
 # Correctif de garantie — registre d’époque de N
 
+> Public-extract note — 31 December 2026. This is a historical campaign.
+> Its `run_v06*.py` scripts require local `run.sh` and `tools/LocalTLC.java`
+> files that are not included in this directory. The campaign is not directly
+> replayable from this extract. Do not silently substitute another launcher.
+> The parent v0.5 launcher can overwrite existing logs; use a separate copy.
+
 30 septembre 2026. Exécution de `MANDAT-CORRECTIF.md`. Références locales : `N-SPEC-v0.5.md`, `RAPPORT-TLA-N.md`, `NModel.tla`. Proposition v0.6 dans `NModel_v06.tla` ; originaux conservés.
 
 **Décision : corriger la propriété 6, pas réintroduire une finalité locale du registre.** La v0.5 autorise explicitement le changement de registre lors d’une réorganisation admissible (§5.7.3). L’immutabilité absolue du mandat initial contredit ce choix. Le contre-exemple est réel, mais ce n’est pas une violation des règles de la SPEC. Il expose une obligation de sûreté encore non démontrée : le préfixe commun temporel des supports. La recommandation ci-dessous clarifie cette limite et interdit de qualifier N sur la seule base du lemme conditionnel. **Elle ne rend pas impossibles les changements de registre observés.**

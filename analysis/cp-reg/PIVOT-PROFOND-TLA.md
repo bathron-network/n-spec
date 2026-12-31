@@ -1,6 +1,12 @@
 # Pivot profond : qualification TLA+
 
-1er octobre 2026. Objet : confirmer ou réfuter en TLA+ le « pivot profond » de [LEMME-L1-opus.md](LEMME-L1-opus.md) §4.4, dans la machine N-SPEC v0.6 telle qu'elle est ([CONFRONTATION-LEMME-L1.md](CONFRONTATION-LEMME-L1.md) §3 point 3). Aucune règle N n'est proposée, aucun profil n'est adopté, aucune opération git n'a été faite. Artefacts : [pivot-profond/](../tla/modele-v0.6/pivot-profond/).
+> Editorial note — 31 December 2026. This analysis predates the final v0.7
+> architectural freeze. Its parameters, pending decisions and qualification
+> conclusions retain their historical scope. For the subsequent decision and
+> remaining obligations, see the [freeze criteria](../../qualification/CRITERES-GEL-v0.7.md)
+> and [qualification requirements](../../qualification/EXIGENCES-QUALIFICATION-v0.7.md).
+
+1er octobre 2026. Objet : confirmer ou réfuter en TLA+ le « pivot profond » de [LEMME-L1-opus.md](LEMME-L1-opus.md) §4.4, dans la machine N-SPEC v0.6 telle qu'elle est ([CONFRONTATION-LEMME-L1.md](CONFRONTATION-LEMME-L1.md) §3 point 3). Aucune règle N n'est proposée, aucun profil n'est adopté, aucune opération git n'a été faite. Artefacts : [pivot-profond/](../../formal/modele-v0.6/pivot-profond/).
 
 ## 1. Verdict
 

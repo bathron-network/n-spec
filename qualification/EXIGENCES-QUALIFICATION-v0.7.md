@@ -27,5 +27,17 @@ actuel et ce qui se passe en cas d'échec.
 | **QR-9** | A4 (ancres) non requalifiée en v0.7 | Requalifier A4 aux paramètres v0.7 (maxreorg = 1 630, τ = 10 s) | Simulation (formel) | Propriétés A4 PASS sur les modèles mis à l'échelle | Ouvert | Violation d'invariant : réouverture |
 | **QR-10** | Documentation : `alpha_budget = 1/20` et `Delta_nom_ms` non alignés sur le coin H_N ; β = 3/10 du profil à harmoniser | Aligner les profils clients sur H_N | Implémentation | Profils cohérents avec §17 | Ouvert | — |
 
-Les phases suivent l'ordre du mandat : **implémentation → simulation → fuzzing → banc réseau étendu → audit externe → testnet**. Cet ordre
-signifie que chaque exigence est vérifiée au plus tard dans sa phase, et que le testnet public suppose QR-1 à QR-9 acceptées.
+> **Modification de l'exigence publiée — 31 décembre 2026, décision du propriétaire.**
+> L'audit externe est désormais exigé avant tout réseau portant de la valeur.
+> L'ordre publié jusqu'ici le plaçait avant le testnet public : cette exigence
+> est assouplie, et l'achèvement d'un audit externe n'est plus une condition
+> d'ouverture du testnet public. Ni le texte de N-SPEC v0.7, ni l'étiquette de
+> gel `n-spec-v0.7-arch-freeze` ne changent.
+
+L'ordre implémentation → simulation → fuzzing → banc réseau étendu est conservé.
+Chaque exigence reste à vérifier au plus tard dans sa phase.
+Le testnet public suppose toujours QR-1 à QR-9 acceptées.
+
+QR-6 (phase « Audit ») et QR-7 (phase « Audit + simulation ») gardent leurs
+exigences, critères d'acceptation et phases ; elles restent dues avant le
+testnet public.

@@ -11,7 +11,7 @@ Statut au 1er octobre 2026 : N v0.7 est gelé **au niveau architectural**. Toute
 
 ## 1. Ce qui a été abandonné, et pourquoi
 
-Chaque candidat ci-dessous a subi des kill-tests menés par au moins deux analyses indépendantes, et plusieurs ont en plus fait l'objet de relectures aveugles.
+Chaque candidat ci-dessous a subi des kill-tests menés par des analyses séparées de modèles d'IA ; plusieurs ont aussi fait l'objet de relectures aveugles par des modèles. Les deux familles étaient OpenAI Codex et Anthropic Claude. Ces relectures ne constituent pas un audit externe.
 
 ### C : séquenceur et quorum de détenteurs de tickets (famille Tendermint)
 
@@ -143,7 +143,18 @@ N n'a pas de finalité ; il publie une table. K(ε) est la profondeur au-delà d
 
 ## 9. Réserves de qualification (QR-1 … QR-10)
 
-Chaque réserve ouverte a une phase et un critère d'acceptation. L'ordre prévu est : implémentation → simulation → fuzzing → banc étendu → audit externe → testnet. Un testnet public suppose QR-1 à QR-9 acceptées.
+Chaque réserve ouverte a une phase et un critère d'acceptation.
+L'ordre implémentation → simulation → fuzzing → banc étendu est conservé.
+
+> **Modification de l'exigence publiée — 31 décembre 2026, décision du propriétaire.**
+> L'audit externe est exigé avant tout réseau portant de la valeur ; il n'est
+> plus une condition d'ouverture du testnet public. Voir les
+> [exigences de qualification](../qualification/EXIGENCES-QUALIFICATION-v0.7.md).
+> Le texte de la spécification gelée et son étiquette de gel restent inchangés.
+
+Un testnet public suppose toujours QR-1 à QR-9 acceptées, QR-6 et QR-7 comprises.
+
+Les statuts ci-dessous sont ceux publiés le 1er octobre 2026. Voir [STATUS.md](../STATUS.md) pour l'index daté des preuves. Un travail non publié ne ferme aucune exigence de qualification.
 
 | ID | Exigence | Statut (1er oct.) |
 |---|---|---|

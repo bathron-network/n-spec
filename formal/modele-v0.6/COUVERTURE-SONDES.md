@@ -1,5 +1,11 @@
 # Inventaire des sondes et de leur portée
 
+> Editorial note — 31 December 2026. This inventory records the scope and
+> untested obligations of the v0.6 campaign. Its “freeze blocked” conclusion is
+> historical. The later [v0.7 architectural freeze](../../qualification/CRITERES-GEL-v0.7.md)
+> does not close these qualification obligations; see the
+> [qualification requirements](../../qualification/EXIGENCES-QUALIFICATION-v0.7.md).
+
 Les statuts effectifs et compteurs sont dans `RESULTATS.json` et `RESULTATS-DETAILLES.md`. Utiliser les configurations `_checked` lorsqu'elles existent. Les premiers essais des modules non suffixés sont des essais de développement conservés. Les témoins portent une anti-propriété `NoWitness…` : seul un échec TLC explicite de cette anti-propriété vaut TÉMOIN.
 
 | Sonde du mandat | Campagne finale / preuve à consulter | Réserve de portée |

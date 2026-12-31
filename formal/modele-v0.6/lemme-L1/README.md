@@ -1,17 +1,25 @@
 # Campagne première divergence
 
-Rapport : [LEMME-L1-codex.md](../../../cp-reg/LEMME-L1-codex.md).
+Rapport : [LEMME-L1-codex.md](../../../analysis/cp-reg/LEMME-L1-codex.md).
 
 Les modules et configurations ajoutés résident au niveau parent, suffixe `_L1`, afin d'utiliser le lanceur livré sans modification. `campaign.json` énumère les sondes choisies : représentants des trois familles demandées et replays. Ce n'est pas une reprise exhaustive de toutes les combinaisons Bitcoin existantes.
 
-Depuis la racine du dépôt :
+From the repository root, after setting up the
+[v0.6 prerequisites](../README.md), replay a module with a new label:
 
 ```sh
-python3 etudes/n-spec/tla/modele-v0.6/lemme-L1/run-campaign.py
-python3 etudes/n-spec/tla/modele-v0.6/lemme-L1/finalize.py
+TLC_WORKERS=1 TLC_RUN_LABEL=l1_replay_01 \
+  python3 -B formal/modele-v0.6/run.py MC_private_return_L1
 ```
 
-Le script ignore les résultats JSON déjà existants ; le lanceur refuse d'écraser un log. Pour une nouvelle reproduction indépendante, appeler `run.sh MODULE_L1` avec un nouveau `TLC_RUN_LABEL`. Un log orphelin sans JSON n'est pas un PASS. La première tentative interrompue est archivée sous `MC_fast_off_00_L1.interrupted.*`.
+The expected result is a witness, not PASS. `campaign.json` lists the other
+campaign modules. Use their exact module names with the same launcher.
+
+`run-campaign.py` and `finalize.py` are historical collection scripts: they
+reuse a fixed label and copy or rewrite delivered campaign files. They are
+not the entry point for an independent replay. An orphan log without a result
+record is not PASS. The interrupted first attempt is retained as
+`MC_fast_off_00_L1.interrupted.*`.
 
 Le lanceur existant conserve lui-même logs, configurations, compteurs, empreintes et traces. Des copies sont réunies ici. Chaque run est limité par ce lanceur à environ 569 secondes ; aucune durée de campagne ne modifie cette borne par run.
 

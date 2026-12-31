@@ -1,5 +1,13 @@
 # Chaîne de dérivation de K — tables conditionnelles en attente du banc réseau
 
+> Editorial note — 31 December 2026. These conditional tables precede the final
+> v0.7 parameter choice. For the retained point, use
+> [check_v07_point.py](check_v07_point.py) and its
+> [recorded output](results/check-v07-point.jsonl).
+> The calculation remains conditional and extrapolated; QR-6 in the
+> [qualification requirements](../../../qualification/EXIGENCES-QUALIFICATION-v0.7.md)
+> retains the composition-proof obligation.
+
 1ᵉʳ octobre 2026. Autorité : `DIRECTION.md`, lignes « Lemme L1 / CP_reg — décisions (01/10) » et « Mandat orchestrateur — dernier chantier avant gel (01/10) ». **Aucun paramètre de consensus n'est fixé ici.** Ce document fournit une machine de calcul (`derive_k.py`) et des tables conditionnelles. Rien dans N-SPEC, `sim/` ou `sim-opus/` n'a été modifié, et aucune opération git n'a été faite.
 
 ## 0. En une page
@@ -20,10 +28,13 @@
 
 Cette fraction est p_late(τ). **La valeur publiée doit être une borne supérieure sur toute fenêtre de K créneaux, et non une moyenne.** Le calcul suppose aussi les retards indépendants entre créneaux et non choisis par l'adversaire (hypothèse H_late, §7). Un retard ciblé est une attaque ; il se compte dans β, ou alors on sort du domaine.
 
-Le script s'exécute en une commande, graine 20261001, 4 processus au plus, en `nice` :
+From the repository root, in a separate replay copy, the following command
+regenerates the tables using seed 20261001 and at most four processes.
+It writes into `analysis/cp-reg/derivation/results/`; it is not the lightweight
+retained-point check:
 
 ```sh
-cd etudes/n-spec/cp-reg && nice -n 10 python3 derivation/derive_k.py --procs 4
+nice -n 10 python3 -B analysis/cp-reg/derivation/derive_k.py --procs 4
 ```
 
 Sorties dans `derivation/results/` : `K-table.csv` (450 lignes), `d-min.csv`, `composition.csv`, `mc.json`, `codex-envelope.csv`, les courbes DP (`dp_curves.npz`, `theta_curves.npz`), `run-log.json` et `TABLES.md`, qui contient toutes les tables. Dès que le banc donne p_late(τ), on lit la ligne correspondante, ou on ajoute la valeur à `PLATES` et on relance (≈ 3 min murales).
